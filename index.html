@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Limpia ✨</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="pantallaInicio" class="pantalla-inicio">
+        <div class="inicio-card">
+            <h1>🧹 Aula Limpia</h1>
+            <p class="inicio-sub">Configuración inicial del aula</p>
+            
+            <label for="colegio">Colegio</label>
+            <select id="colegio">
+                <option>Juan Pablo Viscardo y Guzmán</option>
+                <option>Otro...</option>
+            </select>
+            
+            <label for="profesor">Profesor / Docente</label>
+            <input type="text" id="profesor" placeholder="Nombre del profesor">
+            
+            <label for="curso">Curso o Grado</label>
+            <select id="curso">
+                <option>Computación</option>
+                <option>Matemática</option>
+                <option>Comunicación</option>
+            </select>
+            
+            <button onclick="ingresarSistema()">Ingresar al Sistema</button>
+        </div>
+    </div>
+
+    <div id="app" style="display:none;">
+        <header>
+            <h1 id="tituloCabecera">🧹 Aula Limpia</h1>
+            <p id="subtituloCabecera">Sistema inteligente de organización de limpieza</p>
+        </header>
+
+        <nav>
+            <button onclick="mostrarSeccion('inicio')">🏠 Inicio</button>
+            <button onclick="mostrarSeccion('estudiantes')">👨‍🎓 Estudiantes</button>
+            <button onclick="mostrarSeccion('turnos')">📋 Turnos</button>
+            <button onclick="mostrarSeccion('calendario')">📅 Calendario</button>
+            <button onclick="mostrarSeccion('historial')">📊 Historial</button>
+            <button onclick="mostrarSeccion('estadisticas')">📈 Estadísticas</button>
+            <button onclick="mostrarSeccion('admin')">⚙️ Docente</button>
+        </nav>
+
+        <main>
+            <section id="inicio" class="seccion activa">
+                <div class="card">
+                    <h2>👋 Bienvenido</h2>
+                    <p>
+                        Este sistema organiza automáticamente los turnos de limpieza del aula,
+                        asignando estudiantes y tareas de forma justa.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>📌 Resumen General</h3>
+                    <p>👥 Estudiantes: <span id="totalEstudiantes">0</span></p>
+                    <p>🧽 Tareas registradas: <span id="totalTareas">0</span></p>
+                </div>
+            </section>
+
+            <section id="estudiantes" class="seccion">
+                <div class="card">
+                    <h2>👨‍🎓 Registro de Estudiantes</h2>
+
+                    <div class="formulario">
+                        <input type="text" id="nombreEstudiante" placeholder="Escribe el nombre...">
+                        <button onclick="agregarEstudiante()">➕ Agregar</button>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaEstudiantes"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="turnos" class="seccion">
+                <div class="card">
+                    <h2>📋 Turnos de Limpieza</h2>
+                    <p>Asignación automática de martes y miércoles</p>
+
+                    <button onclick="generarTurnos()">⚡ Generar Turnos</button>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>📅 Día</th>
+                                <th>👤 Estudiante</th>
+                                <th>🧹 Tarea</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaTurnos"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="calendario" class="seccion">
+                <div class="card">
+                    <h2>📅 Calendario de Limpieza</h2>
+
+                    <div class="calendario">
+                        <div class="dia">
+                            <h3>🟦 Martes</h3>
+                            <p id="martes"></p>
+                        </div>
+                        <div class="dia">
+                            <h3>🟩 Miércoles</h3>
+                            <p id="miercoles"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="historial" class="seccion">
+                <div class="card">
+                    <h2>📊 Historial de Limpieza</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Estudiante</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaHistorial"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="estadisticas" class="seccion">
+                <div class="card">
+                    <h2>📈 Estadísticas</h2>
+                    <p>Progreso general</p>
+
+                    <div class="barra">
+                        <div id="progreso" class="progreso">0%</div>
+                    </div>
+
+                    <div id="estadisticasLista"></div>
+                </div>
+            </section>
+
+            <section id="admin" class="seccion">
+                <div class="card">
+                    <h2>⚙️ Panel del Docente</h2>
+                    <h3>Registrar cumplimiento</h3>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                        <select id="estudianteCumplio">
+                            <option value="">Seleccionar estudiante</option>
+                        </select>
+
+                        <select id="estadoCumplimiento">
+                            <option value="Cumplió">✔ Cumplió</option>
+                            <option value="No cumplió">❌ No cumplió</option>
+                        </select>
+
+                        <button onclick="registrarCumplimiento()">Guardar registro</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🧨 Acciones</h3>
+                    <button class="eliminar" onclick="reiniciarDatos()">Reiniciar datos</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>✨ Aula Limpia © 2026 - Sistema escolar inteligente</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
